@@ -71,18 +71,6 @@ function trackInitiateCheckout(button, onComplete) {
     // The fallback timer handles navigation when GTM is unavailable.
   }
   try {
-    if (typeof window.fbq === 'function') {
-      window.fbq('trackSingle', '1887224552517984', 'InitiateCheckout', {
-        content_name: payload.content_name,
-        content_ids: payload.content_ids,
-        content_type: payload.content_type,
-        num_items: payload.num_items,
-        value: payload.value,
-        currency: payload.currency
-      }, {eventID: eventId});
-    }
-  } catch (error) {}
-  try {
     window.dispatchEvent(new CustomEvent('initiate_checkout', {detail: {...payload, event_id: eventId}}));
   } catch (error) {}
   return eventId;
